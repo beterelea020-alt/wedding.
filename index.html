@@ -448,18 +448,18 @@ footer{margin-top:2rem;border-top:7px double var(--gold-deep);background:var(--t
     <div class="reveal outline vc-shell" dir="rtl" style="margin-top:2.25rem;padding:2rem 1.25rem">
   <div class="vc-heading">
     <span class="vc-live"><i></i> المشاركة مفتوحة</span>
-    <h3 class="ar" style="margin-top:.9rem;font-size:clamp(1.5rem,6vw,2rem)">أعلى زغرودة.. وأحلى ذكرى</h3>
-    <p class="ar vc-lead">قول كلمة حلوة من قلبك، ادعيلهم، أو أطلق أحلى زغرودة! كل صوت هيفرح محمد وسارة، وهيفضل ذكرى ليهم بعد الفرح. ❤️</p>
+    <h3 class="ar" style="margin-top:.9rem;font-size:clamp(1.5rem,6vw,2rem)">أعلى زغروطة.. وأحلى ذكرى</h3>
+    <p class="ar vc-lead">قول كلمة حلوة من قلبك، ادعيلهم، أو أطلق أحلى زغروطة! كل صوت هيفرح محمد وسارة، وهيفضل ذكرى ليهم بعد الفرح. ❤️</p>
     <span class="vc-private-pill ar">زغروطتك ذكرى للعروسين.. وليها مكان في ترتيب الزغاريد</span>
   </div>
 
   <div class="vc-grid">
-    <section class="vc-rec-card" aria-label="تسجيل زغرودة أو تهنئة">
+    <section class="vc-rec-card" aria-label="تسجيل زغروطة أو تهنئة">
       <div class="vc-rec-title">
         <div class="vc-mic">♫</div>
         <div>
           <h4 class="ar">شاركهم الفرحة بصوتك</h4>
-          <p class="ar">زغرودة، دعوة، أو كلمة حلوة من القلب</p>
+          <p class="ar">زغروطة، دعوة، أو كلمة حلوة من القلب</p>
         </div>
       </div>
       <label class="vc-name-label" for="vcName">اسمك أو اسم العيلة</label>
@@ -503,7 +503,7 @@ footer{margin-top:2rem;border-top:7px double var(--gold-deep);background:var(--t
         <div><span>أعلى حماس</span><strong id="vcBest">—</strong></div>
       </div>
       <div class="vc-podium" id="vcPodium" aria-live="polite">
-        <div class="vc-podium-empty ar">مستنيين أول زغرودة تفتح الترتيب! 🎤</div>
+        <div class="vc-podium-empty ar">مستنيين أول زغروطة تفتح الترتيب! 🎤</div>
       </div>
       <div class="vc-list-head"><span class="ar">كل المشاركات</span><span class="ar">مرتبة حسب قوة الصوت</span></div>
       <div class="vc-leaderboard" id="vcLeaderboard" aria-live="polite">
@@ -843,7 +843,7 @@ footer{margin-top:2rem;border-top:7px double var(--gold-deep);background:var(--t
 
     var podium=$vc("vcPodium");
     if(!sorted.length){
-      podium.innerHTML='<div class="vc-podium-empty ar">مستنيين أول زغرودة تفتح الترتيب! 🎤</div>';
+      podium.innerHTML='<div class="vc-podium-empty ar">مستنيين أول زغروطة تفتح الترتيب! 🎤</div>';
     }else{
       var top=sorted.slice(0,3), order=[top[1],top[0],top[2]];
       podium.innerHTML=order.map(function(entry,index){
@@ -955,7 +955,7 @@ footer{margin-top:2rem;border-top:7px double var(--gold-deep);background:var(--t
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
       alert("التسجيل الصوتي مش متاح على المتصفح ده. افتح الدعوة من Chrome أو Safari حديث.");return;
     }
-    if(!$vc("vcName").value.trim()){$vc("vcName").focus();alert("اكتب اسمك الأول علشان نعرف صاحب الزغرودة ❤️");return;}
+    if(!$vc("vcName").value.trim()){$vc("vcName").focus();alert("اكتب اسمك الأول علشان نعرف صاحب الزغروطة ❤️");return;}
     $vc("vcSavedMessage").hidden=true;
     $vc("vcStart").disabled=true;$vc("vcStatus").textContent="بنجهّز الميكروفون...";
     navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(stream){

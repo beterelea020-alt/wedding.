@@ -351,6 +351,7 @@ footer{margin-top:2rem;border-top:7px double var(--gold-deep);background:var(--t
 @media(max-width:380px){.vc-rec-card,.vc-board{padding:.85rem}.vc-preview-head{align-items:flex-start}.vc-entry{gap:.45rem;padding:.58rem}.vc-rank{flex-basis:1.6rem;height:1.6rem}}
 
 </style>
+<link rel="stylesheet" href="css/guest.css" />
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -410,6 +411,7 @@ footer{margin-top:2rem;border-top:7px double var(--gold-deep);background:var(--t
           <div class="det"><dt class="eyebrow">Ceremony</dt><dd>8:00 PM · Al Alamein Grand Mosque<span class="ar" dir="rtl" style="display:block;margin-top:.2rem;font-size:.72rem;color:var(--muted)">المسجد · ٨ مساءً</span></dd></div>
           <div class="det"><dt class="eyebrow">Reception</dt><dd>10:00 PM · Marassi Ballroom<span class="ar" dir="rtl" style="display:block;margin-top:.2rem;font-size:.72rem;color:var(--muted)">الفرح · ١٠ مساءً</span></dd></div>
         </dl>
+        <a class="vc-btn vc-btn-primary reveal" href="#rsvp" style="margin-top:1.5rem;text-decoration:none">احجز مكانك واطلع تذكرتك 🎟️</a>
       </div>
 
       <div class="reveal outline" style="margin-top:2.25rem;padding:1.75rem 1.5rem;text-align:center">
@@ -437,6 +439,25 @@ footer{margin-top:2rem;border-top:7px double var(--gold-deep);background:var(--t
     <h3 class="reveal" style="margin-top:.6rem;text-align:center;font-size:clamp(1.9rem,9vw,2.8rem)">The day, step by step</h3>
     <div style="display:grid;gap:2rem;margin-top:2.25rem" id="venueList"></div>
   </section>
+
+  <section id="rsvp" class="section" style="padding-bottom:4.5rem;scroll-margin-top:4rem"><div class="paper card wx reveal" dir="rtl">
+    <p class="eyebrow">RSVP</p><h3 class="ar">هتشرفنا؟ احجز مكانك</h3>
+    <p class="ar lead">قولنا هتيجي ولا لأ، ولو جاي هتطلعلك تذكرة بـ QR تقدمها على باب القاعة.</p>
+    <p class="ar lead" id="seatsNote" style="font-weight:500;color:var(--terra);margin-top:.4rem"></p>
+    <ol class="how ar" id="how"><li><b>١</b>سجّل اسمك وعدد الأفراد</li><li><b>٢</b>خد تذكرتك<br>(QR واحد للكل)</li><li><b>٣</b>ورّيها عند الباب</li></ol>
+    <form id="rsvpForm" onsubmit="return false">
+      <div class="seg"><button id="rsvpYes" class="on" type="button">هحضر 🤍</button><button id="rsvpNo" type="button">مش هقدر</button></div>
+      <label>الاسم<input id="rsvpName" type="text" maxlength="80" placeholder="اسمك..." autocomplete="name"></label>
+      <label>رقم الموبايل<input id="rsvpPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:right"></label>
+      <input id="hpot" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="step" id="partyRow"><span>عدد الأفراد (إنت ومرافقينك)</span><span><button id="pMinus" type="button" aria-label="أقل">−</button><b id="pVal">2</b><button id="pPlus" type="button" aria-label="أكتر">+</button></span></div>
+      <button class="vc-btn vc-btn-primary" id="rsvpSend" type="button"><span>●</span> احجز مكاني</button>
+    </form>
+    <div id="ticketBox" hidden style="display:none"><div class="ticket"><p class="eyebrow">تذكرة دخول</p><p class="nm" id="tName" style="margin-top:.6rem"></p><p class="ct" id="tParty"></p><small>أفراد</small><div id="qrBox"></div><small>ورّي الـQR ده على باب القاعة</small></div>
+      <button class="vc-btn vc-btn-primary" id="saveTicket" type="button">احفظ التذكرة كصورة</button>
+      <a class="vc-btn ghost" id="shareTicket" target="_blank" rel="noopener">ابعتها لنفسك على واتساب</a></div>
+    <div class="done" id="declinedBox" style="display:none">وصلنا ردك ❤️ هنفتقدك، وشكرًا إنك بلغتنا.</div>
+  </div></section>
 
   <section id="wishes" class="section" style="padding-bottom:5rem;scroll-margin-top:4rem">
     <div class="paper card">
@@ -538,6 +559,28 @@ footer{margin-top:2rem;border-top:7px double var(--gold-deep);background:var(--t
     </div>
   </section>
 
+  <section id="gift" class="section" style="padding-bottom:4.5rem;scroll-margin-top:4rem"><div class="outline wx reveal" dir="rtl" style="padding:2.2rem 1.25rem 1.6rem">
+    <p class="eyebrow">النقطة</p><h3 class="ar">لو مش هتقدر تحضر وحابب تبعت نقطة</h3>
+    <p class="ar lead">اختار طريقة التحويل اللي تريحك، واكتب رسالة حلوة وارفع صورة التحويل عشان توصلهم مع هديتك.</p>
+    <div class="seg" id="mSeg" style="grid-template-columns:repeat(3,1fr)"><button type="button" class="on" data-m="instapay">إنستا باي</button><button type="button" data-m="vodafone">فودافون كاش</button><button type="button" data-m="bank">تحويل بنكي</button></div>
+    <div class="cp"><span id="mVal" style="direction:rtl;text-align:right;line-height:1.7"></span><button type="button" id="mCopy">نسخ</button></div>
+    <div id="giftForm" class="box">
+      <label>اسمك<input id="giftName" type="text" maxlength="80" placeholder="اسمك..."></label>
+      <label>المبلغ (اختياري)<input id="giftAmt" type="text" inputmode="decimal" dir="ltr" style="text-align:right"></label>
+      <label>رسالة للعروسين (اختياري)<textarea id="giftMsg" maxlength="500" rows="4" placeholder="اكتب كلمة حلوة تفرحهم..."></textarea></label>
+      <label class="drop"><span>📎 ارفع صورة التحويل (اختياري)</span><input id="giftFile" type="file" accept="image/*"></label>
+      <button class="vc-btn vc-btn-primary" id="giftSend" type="button">ابعت للعروسين</button></div>
+    <div class="done" id="giftDone" style="display:none">وصلت ❤️ ربنا يخليك ليهم.</div>
+  </div></section>
+
+  <section id="photos" class="section" style="padding-bottom:5rem;scroll-margin-top:4rem"><div class="paper card wx reveal" dir="rtl">
+    <p class="eyebrow">الصور</p><h3 class="ar">اتصورت معانا؟ ابعتلنا صورك</h3>
+    <p class="ar lead">مش كل الصور بتوصل للعروسين. أي صورة اتصورتها معاهم ابعتها هنا، وهتوصلهم هم بس.</p>
+    <div class="box"><label>اسمك<input id="phName" type="text" maxlength="80" placeholder="اسمك..."></label>
+    <label class="drop"><span>📷 اختار الصور (تقدر تختار كذا واحدة)</span><input id="phFiles" type="file" accept="image/*" multiple></label>
+    <div class="bar" id="phBar"><i></i></div><small id="phCount"></small><div class="thumbs" id="phGrid"></div></div>
+  </div></section>
+
   <footer>
     <p style="font-family:var(--display);font-size:clamp(2rem,11vw,3rem);line-height:1.05">Mohamed<em style="display:block;font-style:italic;color:var(--gold)">&amp; Sara</em></p>
     <span class="rule" style="width:8rem;margin:1.5rem auto 0"></span>
@@ -565,10 +608,17 @@ footer{margin-top:2rem;border-top:7px double var(--gold-deep);background:var(--t
   <button type="button" data-go="countdown"><i>⏳</i><b>العد</b><em>Countdown</em></button>
   <button type="button" data-go="ceremony"><i>🕌</i><b>المسجد</b><em>8 PM</em></button>
   <button type="button" data-go="reception"><i>🥂</i><b>الفرح</b><em>10 PM</em></button>
+  <button type="button" data-go="rsvp"><i>🎟️</i><b>حضورك</b><em>RSVP</em></button>
   <button type="button" data-go="wishes"><i>♡</i><b>الذكريات</b><em>Memories</em></button>
 </div></nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/guest/rsvp.js"></script>
+<script src="js/guest/gift.js"></script>
+<script src="js/guest/photos.js"></script>
 <script>
 (function(){
   var WEDDING = new Date("2027-09-11T20:00:00+03:00").getTime();

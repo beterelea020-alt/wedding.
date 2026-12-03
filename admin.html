@@ -1,70 +1,88 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>لوحة العروسين</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@300;500&family=Noto+Kufi+Arabic:wght@300;400;500&display=swap">
-<style>
-:root{--cream:oklch(0.945 0.022 84);--paper:oklch(0.968 0.016 86);--ink:oklch(0.33 0.095 25);--ink-soft:oklch(0.45 0.085 28);--muted:oklch(0.55 0.045 45);--terra:oklch(0.375 0.125 22);--gold:oklch(0.745 0.105 80);--gold-deep:oklch(0.6 0.1 72);--olive:oklch(0.55 0.06 60);--line:oklch(0.33 0.095 25/.16);--display:"Marcellus",Georgia,serif;--arabic:"Noto Kufi Arabic","Manrope",system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--cream);color:var(--ink);font-family:var(--arabic);font-weight:300;padding:max(1rem,env(safe-area-inset-top)) 1rem 3rem}.w{max-width:56rem;margin:0 auto}
-h1{font:400 1.9rem var(--display);color:var(--terra);margin:.6rem 0 1rem}input{width:100%;min-height:2.8rem;margin-top:.6rem;padding:.5rem .8rem;border:1px solid var(--gold-deep);background:var(--paper);font:inherit;color:var(--ink);outline:none}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:2.6rem;padding:0 1rem;border:1px solid var(--gold-deep);background:var(--terra);color:var(--cream);font:500 .8rem var(--arabic);cursor:pointer}.b.g{background:transparent;color:var(--ink)}.b:disabled{opacity:.5}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--gold-deep);margin-bottom:1.2rem}.tabs button{min-height:3rem;border:0;background:none;font:500 .82rem var(--arabic);color:var(--ink);cursor:pointer}.tabs button+button{border-right:1px solid var(--line)}.tabs .on{background:var(--terra);color:var(--cream)}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
-.st{padding:1rem;border:1px solid var(--gold-deep);background:var(--paper);text-align:center}.st b{display:block;font:400 2.3rem/1.1 var(--display);color:var(--terra)}.st span{font-size:.74rem;color:var(--ink-soft)}
-.bar{height:6px;background:var(--line);margin:1rem 0 .3rem}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--terra),var(--gold))}
-.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding:.9rem;border:1px solid var(--line);background:var(--paper);margin-top:.5rem}.row .n{font-weight:500}.row small{display:block;color:var(--muted);font-size:.74rem;margin-top:.15rem}
-.tag{display:inline-block;padding:.15rem .6rem;border:1px solid var(--gold-deep);font-size:.72rem}.tag.ok{background:var(--olive);color:var(--cream);border-color:var(--olive)}.tag.no{background:#7c2f2f;color:#fff;border-color:#7c2f2f}
-.acts{display:flex;gap:.4rem}.acts .b{min-height:2.3rem;padding:0 .7rem}.pane{display:none}.pane.on{display:block}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;margin-top:.8rem}@media(min-width:600px){.grid{grid-template-columns:repeat(6,1fr)}}.grid img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--line)}
-.thumb{width:3.2rem;height:3.2rem;object-fit:cover;border:1px solid var(--gold-deep);cursor:pointer}#msg{margin-top:.8rem;font-size:.82rem;color:var(--terra)}
-</style></head><body><div class="w">
-<h1>لوحة العروسين</h1>
-<div id="login"><input id="em" type="email" placeholder="الإيميل" dir="ltr"><input id="pw" type="password" placeholder="الباسورد" dir="ltr"><p><button class="b" id="go" style="margin-top:.8rem;width:100%">دخول</button></p><p id="msg"></p></div>
-<div id="app" hidden>
-<div class="tabs" id="tabs"><button data-t="a" class="on">نظرة عامة</button><button data-t="g">الضيوف</button><button data-t="f">النقطة</button><button data-t="p">الصور</button></div>
-<div class="pane on" id="a"><div class="stats" id="stats"></div><div class="bar"><i id="fill"></i></div><small id="fillT"></small>
-<div class="row" style="margin-top:1.2rem"><div>حد الأماكن الكلي<small>غيّره لو القاعة اتغيرت</small></div><div class="acts"><input id="cap" type="text" inputmode="numeric" style="width:5rem;margin:0"><button class="b" id="saveCap">حفظ</button></div></div>
-<div class="row"><div>الحجز مفتوح<small>اقفله لما تحب توقف التسجيل</small></div><button class="b g" id="tog"></button></div></div>
-<div class="pane" id="g"><input id="q" placeholder="ابحث بالاسم أو الرقم"><div class="acts" style="margin-top:.6rem"><button class="b g" id="csv">تصدير Excel</button></div><div id="gl"></div></div>
-<div class="pane" id="f"><div id="fl"></div></div>
-<div class="pane" id="p"><div class="row"><div id="pinfo"></div><button class="b" id="zip">تحميل كل الصور ZIP</button></div><p id="zmsg" style="margin-top:.6rem;font-size:.82rem"></p><div class="grid" id="pg"></div><button class="b g" id="more" style="margin-top:.8rem;width:100%" hidden>عرض أكتر</button></div>
-</div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script>
-var $=function(i){return document.getElementById(i)},sb,S,G=[],F=[],P=[],shown=0;
-fetch('/api/supabase-config').then(function(r){return r.json()}).then(function(c){sb=supabase.createClient(c.url,c.publishableKey);sb.auth.getSession().then(function(r){if(r.data.session)init()})});
-$('go').onclick=async function(){var r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(r.error)return $('msg').textContent='الإيميل أو الباسورد غلط';init()};
-async function init(){var r=await sb.from('wedding_settings').select('*').single();if(r.error||!r.data){$('msg').textContent='الحساب ده مش أدمن';await sb.auth.signOut();return}
-S=r.data;$('login').hidden=true;$('app').hidden=false;load()}
-async function all(t){var out=[],i=0;for(;;){var r=await sb.from(t).select('*').order('created_at',{ascending:false}).range(i,i+999);if(r.error||!r.data.length)break;out=out.concat(r.data);if(r.data.length<1000)break;i+=1000}return out}
-async function load(){var x=await Promise.all([all('wedding_guests'),all('wedding_gifts'),all('wedding_photos')]);G=x[0];F=x[1];P=x[2];stats();guests();gifts();photos(true)}
-document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tabs button').forEach(function(k){k.classList.toggle('on',k===b)});document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.t)})}});
-function stats(){var yes=G.filter(function(g){return g.attending}),booked=yes.reduce(function(s,g){return s+g.party_size},0),adm=G.reduce(function(s,g){return s+g.admitted},0),tot=F.reduce(function(s,g){return s+(+g.amount||0)},0);
-var items=[[booked,'أفراد محجوزين'],[Math.max(0,S.capacity-booked),'أماكن متبقية'],[adm,'دخلوا القاعة'],[G.length-yes.length,'اعتذروا'],[yes.length,'عدد الحجوزات'],[F.length,'نقطة وصلت'],[tot,'إجمالي النقطة (جنيه)'],[P.length,'صور وصلت']];
-$('stats').innerHTML=items.map(function(i){return '<div class="st"><b>'+i[0]+'</b><span>'+i[1]+'</span></div>'}).join('');
-$('fill').style.width=Math.min(100,booked/S.capacity*100)+'%';$('fillT').textContent=booked+' من '+S.capacity;$('cap').value=S.capacity;$('tog').textContent=S.rsvp_open?'مفتوح ✓ (اضغط للقفل)':'مقفول (اضغط للفتح)'}
-$('saveCap').onclick=async function(){var v=parseInt($('cap').value);if(!v||v<1)return;var r=await sb.from('wedding_settings').update({capacity:v}).eq('id',1);if(r.error)return alert('فشل الحفظ');S.capacity=v;stats()};
-$('tog').onclick=async function(){var v=!S.rsvp_open,r=await sb.from('wedding_settings').update({rsvp_open:v}).eq('id',1);if(r.error)return alert('فشل');S.rsvp_open=v;stats()};
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var link=function(c){return location.origin+'/?c='+c},wa=function(p){return p[0]==='0'?'2'+p:p};
-function guests(){var q=$('q').value.trim().toLowerCase();$('gl').innerHTML=G.filter(function(g){return !q||g.full_name.toLowerCase().indexOf(q)>-1||g.phone.indexOf(q)>-1}).map(function(g){
-return '<div class="row"><div><span class="n">'+esc(g.full_name)+'</span> <span class="tag '+(g.attending?'ok':'no')+'">'+(g.attending?g.party_size+' أفراد':'اعتذر')+'</span><small dir="ltr" style="text-align:right">'+esc(g.phone)+(g.attending?' · دخل '+g.admitted+'/'+g.party_size:'')+'</small></div>'+
-'<div class="acts">'+(g.attending?'<button class="b g" data-c="'+g.code+'" title="نسخ رابط التذكرة">🔗</button><a class="b g" target="_blank" rel="noopener" href="https://wa.me/'+wa(g.phone)+'?text='+encodeURIComponent('تذكرة دخول الفرح 🎟️\n'+link(g.code))+'">💬</a>':'')+'<button class="b g" data-d="'+g.id+'" title="إلغاء الحجز">🗑</button></div></div>'}).join('')||'<p class="row">لسه مفيش حجوزات</p>'}
-$('q').oninput=guests;
-$('gl').onclick=async function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.c){navigator.clipboard.writeText(link(b.dataset.c));b.textContent='✓';return}
-if(b.dataset.d&&confirm('تلغي الحجز ده؟ الأماكن هترجع متاحة.')){var r=await sb.from('wedding_guests').delete().eq('id',b.dataset.d);if(r.error)return alert('فشل');G=G.filter(function(g){return g.id!==b.dataset.d});stats();guests()}};
-$('csv').onclick=function(){var rows=[['الاسم','الموبايل','الحالة','عدد الأفراد','دخل','رابط التذكرة']].concat(G.map(function(g){return[g.full_name,g.phone,g.attending?'حاضر':'اعتذر',g.party_size,g.admitted,g.attending?link(g.code):'']}));
-var t='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='guests.csv';a.click()};
-async function sign(bucket,paths){if(!paths.length)return{};var r=await sb.storage.from(bucket).createSignedUrls(paths,3600),m={};(r.data||[]).forEach(function(x){if(x.signedUrl)m[x.path]=x.signedUrl});return m}
-async function gifts(){var m=await sign('wedding-receipts',F.filter(function(f){return f.receipt_path}).map(function(f){return f.receipt_path}));
-$('fl').innerHTML=F.map(function(f,i){var u=m[f.receipt_path];return '<div class="row"><div style="display:flex;gap:.7rem;align-items:center">'+(u?'<a href="'+u+'" target="_blank" rel="noopener"><img class="thumb" src="'+u+'" alt="إيصال"></a>':'')+'<div><span class="n">'+esc(f.full_name)+'</span><small>'+(f.amount?f.amount+' جنيه · ':'')+new Date(f.created_at).toLocaleDateString('ar-EG')+'</small></div></div><label style="font-size:.8rem"><input type="checkbox" data-i="'+i+'" '+(f.received?'checked':'')+' style="width:auto;min-height:0;margin:0 0 0 .4rem"> استلمتها</label></div>'}).join('')||'<p class="row">لسه مفيش نقطة</p>'}
-$('fl').onchange=async function(e){var i=e.target.dataset.i;if(i==null)return;var f=F[i],r=await sb.from('wedding_gifts').update({received:e.target.checked}).eq('id',f.id);if(r.error){e.target.checked=!e.target.checked;return alert('فشل')}f.received=e.target.checked};
-async function photos(first){if(first){shown=0;$('pg').innerHTML=''}var batch=P.slice(shown,shown+60),m=await sign('wedding-photos',batch.map(function(p){return p.path}));
-batch.forEach(function(p){var im=document.createElement('img');im.loading='lazy';im.alt=p.uploader;im.title=p.uploader;im.src=m[p.path]||'';$('pg').appendChild(im)});shown+=batch.length;$('more').hidden=shown>=P.length;
-var by={};P.forEach(function(p){by[p.uploader]=(by[p.uploader]||0)+1});$('pinfo').innerHTML='<span class="n">'+P.length+' صورة من '+Object.keys(by).length+' شخص</span><small>'+(P.reduce(function(s,p){return s+(p.bytes||0)},0)/1048576).toFixed(0)+' MB</small>'}
-$('more').onclick=function(){photos(false)};
-$('zip').onclick=async function(){if(!P.length)return;var b=$('zip');b.disabled=true;var per=80,done=0;
-for(var s=0;s<P.length;s+=per){var part=P.slice(s,s+per),z=new JSZip();
-for(var i=0;i<part.length;i+=6){await Promise.all(part.slice(i,i+6).map(async function(p){var d=await sb.storage.from('wedding-photos').download(p.path);if(d.data)z.folder(p.uploader.replace(/[\\\/:*?"<>|]/g,'_')).file(p.path.split('/').pop(),d.data);done++;$('zmsg').textContent='بنجهّز الصور... '+done+' / '+P.length}))}
-var bl=await z.generateAsync({type:'blob',compression:'STORE'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='wedding-photos-'+(s/per+1)+'.zip';a.click();await new Promise(function(r){setTimeout(r,800)})}
-$('zmsg').textContent='خلص ✓ نزل '+Math.ceil(P.length/per)+' ملف ZIP';b.disabled=false};
-</script></body></html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>لوحة العروسين</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@300;500&family=Noto+Kufi+Arabic:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/staff.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <main class="page">
+    <h1>لوحة العروسين</h1>
+
+    <section id="login">
+      <input id="em" type="email" placeholder="الإيميل" dir="ltr">
+      <input id="pw" type="password" placeholder="الباسورد" dir="ltr">
+      <button id="go" class="btn btn--block" style="margin-top:.8rem">دخول</button>
+      <p id="msg" class="message"></p>
+    </section>
+
+    <section id="app" hidden>
+      <nav id="tabs" class="tabs">
+        <button data-t="a" class="on">نظرة عامة</button>
+        <button data-t="g">الضيوف</button>
+        <button data-t="f">النقطة</button>
+        <button data-t="p">الصور</button>
+        <button data-t="v">الزغروطة</button>
+        <button data-t="s">السكانر</button>
+      </nav>
+
+      <!-- Overview -->
+      <div class="pane on" id="a">
+        <div id="stats" class="stats"></div>
+        <div class="meter"><i id="fill"></i></div>
+        <small id="fillT"></small>
+
+        <div class="item" style="margin-top:1.2rem">
+          <div>حد الأماكن الكلي<small>غيّره لو القاعة اتغيرت</small></div>
+          <div class="actions">
+            <input id="cap" type="text" inputmode="numeric" style="width:5rem;margin:0">
+            <button id="saveCap" class="btn">حفظ</button>
+          </div>
+        </div>
+        <div class="item">
+          <div>الحجز مفتوح<small>اقفله لما تحب توقف التسجيل</small></div>
+          <button id="tog" class="btn btn--ghost"></button>
+        </div>
+      </div>
+
+      <!-- Guests -->
+      <div class="pane" id="g">
+        <input id="q" placeholder="ابحث بالاسم أو الرقم">
+        <div class="actions" style="margin-top:.6rem"><button id="csv" class="btn btn--ghost">تصدير Excel</button></div>
+        <div id="gl"></div>
+      </div>
+
+      <!-- Gifts -->
+      <div class="pane" id="f"><div id="fl" class="gift-list"></div></div>
+
+      <!-- Photos -->
+      <div class="pane" id="p">
+        <div class="item"><div id="pinfo"></div><button id="zip" class="btn">تحميل كل الصور ZIP</button></div>
+        <p id="zmsg" class="message"></p>
+        <div id="pg" class="photo-grid"></div>
+        <button id="more" class="btn btn--ghost btn--block" style="margin-top:.8rem" hidden>عرض أكتر</button>
+      </div>
+
+      <!-- Zaghrouta recordings -->
+      <div class="pane" id="v"><div id="vl"></div></div>
+
+      <!-- Door scanner (loaded only while this tab is open) -->
+      <div class="pane" id="s">
+        <iframe id="sf" allow="camera" title="سكانر الباب" style="width:100%;height:78vh;border:1px solid var(--gold-deep);background:var(--ink)"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <div id="ov" class="overlay"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/staff/admin.js"></script>
+</body>
+</html>

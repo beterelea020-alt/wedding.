@@ -1,0 +1,49 @@
+/* Door scanner: dark screen so the green / red result is unmistakable. */
+
+body { background: var(--ink); color: var(--cream); }
+.page { max-width: 30rem; }
+h1 { color: var(--gold); }
+
+input { background: transparent; color: var(--cream); border-color: var(--gold-deep); }
+.btn { background: var(--gold); color: var(--ink); }
+.btn--ghost { background: transparent; color: var(--cream); }
+
+.camera { position: relative; aspect-ratio: 1; overflow: hidden; border: 2px solid var(--gold-deep); }
+.camera video { width: 100%; height: 100%; object-fit: cover; }
+.camera::after { content: ""; position: absolute; inset: 18%; border: 1px solid var(--gold); } /* aim guide */
+
+.hit {
+  display: block;
+  width: 100%;
+  padding: .9rem 0;
+  border: 0;
+  border-bottom: 1px solid oklch(.745 .105 80 / .25);
+  background: none;
+  color: var(--cream);
+  font: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+
+/* Full-screen result: green = let them in, red = stop. */
+.result {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  flex-direction: column;
+  justify-content: center;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem 1.5rem;
+  overflow: auto;
+  text-align: center;
+}
+.result--ok { background: #2f5d3a; }
+.result--bad { background: var(--danger); }
+.result__body { width: 100%; max-width: 30rem; margin: 0 auto; }
+.result__icon { font-size: 5.5rem; line-height: 1; }
+.result__status { display: inline-block; margin-top: .3rem; font-size: 1.15rem; }
+.result__name { margin-top: .8rem; font: 400 2.3rem/1.3 var(--arabic); }
+.result__count { font: 400 5rem/1 var(--display); color: var(--gold); }
+.result__sub { opacity: .7; }
+.result__actions { display: flex; gap: .5rem; }
+.result .btn { margin-top: 1rem; }

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>فحص التشغيل</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Kufi+Arabic:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/staff.css">
+  <link rel="stylesheet" href="css/check.css">
+</head>
+<body>
+  <main class="page">
+    <h1>فحص التشغيل</h1>
+    <p>افتح الصفحة دي بعد ما ترفع على GitHub وتشغّل الـSQL. كل سطر أحمر معاه الحل.</p>
+    <h2>١) الملفات على الدومين (GitHub ← Vercel)</h2>
+    <div id="files"></div>
+    <h2>٢) Supabase</h2>
+    <div id="supabase"></div>
+    <div id="sum" class="summary" hidden></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/staff/check.js"></script>
+</body>
+</html>

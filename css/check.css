@@ -1,0 +1,23 @@
+/* Deployment check page. */
+
+.page { max-width: 36rem; }
+h2 { margin: 1.4rem 0 .4rem; font: 500 .8rem var(--arabic); letter-spacing: .1em; color: var(--gold-deep); }
+
+.check {
+  display: flex;
+  gap: .7rem;
+  margin-top: .4rem;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.check__icon { min-width: 1.5rem; font-size: 1.2rem; }
+.check b { display: block; font-weight: 500; }
+.check small { display: block; font-size: .78rem; color: var(--ink-soft); }
+.check--ok .check__icon { color: oklch(.5 .09 150); }
+.check--bad { border-color: var(--danger); background: #fbeeee; }
+.check--bad .check__icon { color: var(--danger); }
+
+.summary { margin-top: 1rem; padding: 1rem; border: 2px solid var(--gold-deep); font-weight: 500; text-align: center; }
+.summary--ok { background: #eef6ee; }
+.summary--bad { background: #fbeeee; }

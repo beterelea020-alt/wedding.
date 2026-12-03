@@ -1,0 +1,62 @@
+/* Shared by the staff pages: scanner.html, admin.html, check.html.
+   Same palette and fonts as the invitation. */
+
+:root {
+  --cream: oklch(0.945 0.022 84);
+  --paper: oklch(0.968 0.016 86);
+  --ink: oklch(0.33 0.095 25);
+  --ink-soft: oklch(0.45 0.085 28);
+  --muted: oklch(0.55 0.045 45);
+  --terra: oklch(0.375 0.125 22);
+  --gold: oklch(0.745 0.105 80);
+  --gold-deep: oklch(0.6 0.1 72);
+  --olive: oklch(0.55 0.06 60);
+  --danger: #7c2f2f;
+  --line: oklch(0.33 0.095 25 / .16);
+  --display: "Marcellus", Georgia, serif;
+  --arabic: "Noto Kufi Arabic", "Manrope", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem 3rem;
+  background: var(--cream);
+  color: var(--ink);
+  font: 300 .95rem/1.8 var(--arabic);
+}
+.page { max-width: 56rem; margin: 0 auto; }
+h1 { margin: .6rem 0 1rem; font: 400 1.9rem var(--display); color: var(--terra); }
+
+input {
+  display: block;
+  width: 100%;
+  min-height: 2.8rem;
+  margin-top: .6rem;
+  padding: .5rem .8rem;
+  border: 1px solid var(--gold-deep);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: 0 1rem;
+  border: 1px solid var(--gold-deep);
+  background: var(--terra);
+  color: var(--cream);
+  font: 500 .8rem var(--arabic);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--block { display: flex; width: 100%; }
+.btn:disabled { opacity: .5; }
+
+.message { margin-top: .8rem; font-size: .82rem; color: var(--terra); }

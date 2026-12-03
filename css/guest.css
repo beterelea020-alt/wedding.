@@ -1,0 +1,148 @@
+/* Guest-facing sections added to index.html (RSVP, gift, photos).
+   Built on the invitation's own tokens: --ink, --terra, --gold, --gold-deep, --paper ... */
+
+/* ---------- Section layout ---------- */
+.wx { text-align: center; }
+.wx h3 { margin-top: .7rem; font-size: clamp(1.4rem, 6vw, 1.9rem); line-height: 1.5; }
+.wx .lead { margin: .7rem auto 0; max-width: 28rem; font-size: .8rem; line-height: 2.05; color: var(--ink-soft); }
+.wx form,
+.wx .box { margin-top: 1.5rem; text-align: right; }
+.wx small { display: block; margin-top: .6rem; font: 400 .72rem var(--arabic); color: var(--muted); }
+.wx .hp { position: absolute; left: -9999px; } /* honeypot field */
+
+/* ---------- Form fields ---------- */
+.wx label { display: block; margin-top: 1rem; font: 500 .72rem var(--arabic); color: var(--ink-soft); }
+.wx input[type=text],
+.wx input[type=tel],
+.wx textarea {
+  display: block;
+  width: 100%;
+  margin-top: .4rem;
+  padding: .6rem .8rem;
+  border: 1px solid var(--gold-deep);
+  border-radius: .3rem;
+  background: oklch(.985 .02 84 / .82);
+  color: var(--ink);
+  font: 400 .9rem var(--arabic);
+  outline: none;
+}
+.wx input[type=text],
+.wx input[type=tel] { min-height: 2.8rem; }
+.wx textarea { line-height: 1.9; resize: vertical; }
+.wx input:focus,
+.wx textarea:focus { border-color: var(--terra); }
+
+/* ---------- Buttons ---------- */
+.wx .vc-btn { margin-top: 1.1rem; text-decoration: none; }
+.wx .vc-btn.ghost { background: transparent; color: var(--ink); }
+
+.wx .seg { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 1.5rem; }
+.wx .seg button {
+  min-height: 3rem;
+  border: 1px solid var(--gold-deep);
+  background: transparent;
+  color: var(--ink);
+  font: 500 .82rem var(--arabic);
+  cursor: pointer;
+}
+.wx .seg button.on { background: var(--terra); color: var(--cream); }
+.wx .seg button.on.no { background: var(--olive); }
+
+/* ---------- RSVP: steps + party stepper ---------- */
+.wx .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.wx .how li { padding: .7rem .3rem; border: 1px solid var(--line); font: 400 .68rem/1.7 var(--arabic); color: var(--ink-soft); }
+.wx .how b { display: block; font: 400 1.4rem var(--display); color: var(--terra); }
+
+.wx .step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+  padding: .6rem 0;
+  border-block: 1px solid var(--line);
+  font: 400 .8rem var(--arabic);
+}
+.wx .step span { display: flex; align-items: center; gap: .6rem; }
+.wx .step b { min-width: 2.2rem; text-align: center; font: 400 1.9rem var(--display); }
+.wx .step button {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--gold-deep);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* ---------- Ticket ---------- */
+.wx .ticket {
+  margin-top: 1.5rem;
+  padding: 1.5rem 1rem;
+  border: 1px solid var(--gold-deep);
+  background: var(--paper);
+  text-align: center;
+  box-shadow: inset 0 0 0 4px oklch(.72 .12 77 / .12);
+}
+.wx .ticket .nm { font: 500 1.05rem var(--arabic); }
+.wx .ticket .ct { font: 400 2.8rem/1 var(--display); color: var(--terra); }
+.wx .ticket canvas { display: block; width: min(100%, 16rem); height: auto; margin: 1rem auto 0; }
+
+.wx .done { margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--olive); font: 400 .85rem/2 var(--arabic); }
+
+/* ---------- Gift ---------- */
+.wx .cp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: .9rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--gold-deep);
+  direction: ltr;
+  font: 500 .9rem var(--sans);
+  letter-spacing: .04em;
+}
+.wx .cp button { min-height: 2.4rem; border: 0; background: none; color: var(--terra); font: 500 .78rem var(--arabic); cursor: pointer; }
+
+/* ---------- Photos ---------- */
+.wx .drop {
+  display: grid;
+  place-items: center;
+  min-height: 6.5rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px dashed var(--gold-deep);
+  text-align: center;
+  font: 400 .82rem var(--arabic);
+  cursor: pointer;
+}
+.wx .drop input { display: none; }
+.wx .bar { height: 3px; margin-top: 1rem; background: var(--line); }
+.wx .bar i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--terra), var(--gold)); transition: width .3s; }
+.wx .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; margin-top: .8rem; }
+.wx .thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; opacity: .4; }
+.wx .thumbs img.ok { opacity: 1; }
+
+/* ---------- Bottom navigation: five items instead of four ---------- */
+#nav div { grid-template-columns: repeat(5, 1fr) !important; }
+
+/* ---------- Toast (created by js/shared.js) ---------- */
+.wx-toast {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 5.5rem;
+  z-index: 9000;
+  max-width: 24rem;
+  margin: 0 auto;
+  padding: .9rem 1.1rem;
+  background: var(--ink);
+  color: var(--cream);
+  text-align: center;
+  font: 400 .82rem var(--arabic);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s;
+}
+.wx-toast.show { opacity: 1; }
